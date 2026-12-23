@@ -57,9 +57,9 @@ def translate(text: str, target_code: str, source_code: str = "en-IN") -> str:
 
 def _tts_chunk(text: str, lang_code: str) -> bytes:
     r = requests.post(
-        f"{BASE}/text-to-speech", headers=_headers(), timeout=120,
+        f"{BASE}/text-to-speech", headers=_headers(), timeout=(5, 20),
         json={"text": text, "target_language_code": lang_code,
-              "speaker": "anushka", "model": "bulbul:v2"},
+              "speaker": "priya", "model": "bulbul:v3"},
     )
     r.raise_for_status()
     return base64.b64decode(r.json()["audios"][0])

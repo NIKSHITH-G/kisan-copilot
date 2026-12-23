@@ -13,6 +13,7 @@ Run: .venv/bin/uvicorn backend.app:app --port 8400
 
 import base64
 import json
+import logging
 import os
 import sys
 from pathlib import Path
@@ -84,8 +85,11 @@ def _answer(transcript: str, language_code: str, district: str, crop: str,
     t0 = _time.time()
     audio_b64 = None
     if want_audio:
-        audio_b64 = base64.b64encode(
-            sarvam.text_to_speech(spoken_text, language_code)).decode()
+        try:
+            audio_b64 = base64.b64encode(
+                sarvam.text_to_speech(spoken_text, language_code)).decode()
+        except Exception as exc:
+            logging.warning("Returning text without speech (%s)", type(exc).__name__)
     t_tts = _time.time() - t0
 
     evidence = result.get("evidence") or {}
